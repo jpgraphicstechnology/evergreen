@@ -1,0 +1,51 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows-vs2019",
+      "displayName": "Windows x64 (Visual Studio 2019, vcpkg)",
+      "generator": "Visual Studio 16 2019",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/vs2019-x64",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "cacheVariables": {
+        "VCPKG_MANIFEST_MODE": "ON",
+        "VCPKG_MANIFEST_DIR": "${sourceDir}",
+        "VCPKG_MANIFEST_INSTALL": "ON",
+        "VCPKG_TARGET_TRIPLET": "x64-windows",
+        "EVERGREEN_GRAPHICS_API": "Vulkan"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug",
+      "configurePreset": "windows-vs2019",
+      "configuration": "Debug",
+      "targets": [
+        "evergreen"
+      ]
+    },
+    {
+      "name": "release",
+      "configurePreset": "windows-vs2019",
+      "configuration": "Release",
+      "targets": [
+        "evergreen"
+      ]
+    },
+    {
+      "name": "shaders",
+      "configurePreset": "windows-vs2019",
+      "configuration": "Debug",
+      "targets": [
+        "shaders"
+      ]
+    }
+  ]
+}
